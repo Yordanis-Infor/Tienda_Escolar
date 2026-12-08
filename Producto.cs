@@ -7,6 +7,10 @@
 
     public Producto(string codigo, string nombre, double precio, int existencia)
     {
+
+        if (string.IsNullOrWhiteSpace(nombre) || precio <= 0 || existencia < 0)
+            return;
+
         this.codigo = codigo;
         this.nombre = nombre;
         this.precio = precio;

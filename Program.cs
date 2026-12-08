@@ -4,41 +4,66 @@
     {
         static void Main(string[] args)
         {
-            Producto empanada = new Producto("P001", "Empanada", 50, 10);
+            Producto empanada = new Producto("P001", "Empanada", 40, 10);
             Producto jugo = new Producto("P002", "Jugo", 35, 15);
             Producto sandwich = new Producto("P003", "Sandwich", 75, 8);
 
-            Console.WriteLine("=== TIENDA BENITO ===");
+            Console.WriteLine("<- CATALOGO ->");
 
             empanada.MostrarInformacion();
             jugo.MostrarInformacion();
             sandwich.MostrarInformacion();
 
-            Console.Write("Cuantas empanadas desea: ");
-            int e = Convert.ToInt32(Console.ReadLine());
+            Console.Write("\nQue producto desea comprar?: ");
+            string p = Console.ReadLine();
 
-            empanada.Vender(e);
+            Console.Write("\nCuantas unidades desea?: ");
+            int c = Convert.ToInt32(Console.ReadLine());
 
-            Console.Write("Cuanto desea reabastecer: ");
+            Producto seleccionado;
+
+            switch (p.ToLower())
+            {
+                case "empanada":
+                    seleccionado = empanada;
+                    break;
+                case "jugo":
+                    seleccionado = jugo;
+                    break;
+                case "sandwich":
+                    seleccionado = sandwich;
+                    break;
+                default:
+                    Console.WriteLine("Producto no disponible.");
+                    return;
+            }
+
+            seleccionado.Vender(c);
+
+            Console.Write("\nCuantas unidades desea reabastecer?: ");
             int r = Convert.ToInt32(Console.ReadLine());
 
-            empanada.Reabastecer(r);
+            seleccionado.Reabastecer(r);
 
-            Console.WriteLine("Testeo de pruebas erroneas");
+
+            /*
+
+            // Pruebas de validación de datos utilizadas
 
             Producto pruebaPrecio = new Producto("P004", "Pizza", -50, 10);
-            pruebaPrecio.MostrarInformacion();
-
 
             Producto pruebaNombre = new Producto("P005", "", 20, 5);
-            pruebaNombre.MostrarInformacion();
 
             Producto pruebaVenta = new Producto("P006", "Prueba", 20, 5);
-            empanada.Vender(100);
+            pruebaVenta.Vender(100);
+            pruebaVenta.MostrarInformacion();
+
+            */
+
+
         }
     }
 }
-
 
 /*
 
