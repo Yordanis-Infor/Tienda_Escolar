@@ -11,12 +11,15 @@ El programa permite mostrar un catálogo de productos, realizar ventas y reabast
 
 Este proyecto tiene como finalidad practicar el uso de clases, objetos y encapsulamiento en C#.
 
-## Capturas de pruebas
+## Pruebas realizadas
 
-A continuación se muestra una captura de las pruebas realizadas durante la ejecución del programa.
+Se realizaron tres pruebas para comprobar las validaciones de la clase `Producto`:
+
+1. **Precio negativo:** comprobar que no se permita crear un producto con un precio menor o igual a cero.
+2. **Nombre vacío:** comprobar que no se permita crear un producto sin nombre.
+3. **Venta superior a la existencia:** comprobar que no se puedan vender más unidades de las disponibles.
+
+## Captura de pruebas
 
 ![Pruebas de Tienda Escolar](Test.png)
 
-## Repositorio
-
-[Ver proyecto en GitHub](https://github.com/Yordanis-Infor/Tienda_Escolar)
