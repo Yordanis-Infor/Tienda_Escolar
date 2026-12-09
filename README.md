@@ -21,5 +21,5 @@ Se realizaron tres pruebas para comprobar las validaciones de la clase `Producto
 
 ## Captura de pruebas
 
-![Pruebas de Tienda Escolar](Test.png)
+![Pruebas de Tienda Escolar](test.png)
 
