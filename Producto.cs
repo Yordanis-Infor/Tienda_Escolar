@@ -1,15 +1,20 @@
 ﻿public class Producto
 {
-    private readonly string codigo;
+    private readonly int codigo;
     private string nombre;
-    private double precio;
+    private decimal precio;
     private int existencia;
 
-    public Producto(string codigo, string nombre, double precio, int existencia)
+    public Producto(int codigo, string nombre, decimal precio, int existencia)
     {
+        if (string.IsNullOrWhiteSpace(nombre))
+            throw new ArgumentException("El nombre no puede estar vacio");
 
-        if (string.IsNullOrWhiteSpace(nombre) || precio <= 0 || existencia < 0)
-            return;
+        if (precio < 0)
+            throw new ArgumentException("El precio no puede ser menor que 0");
+
+        if (existencia < 0)
+            throw new ArgumentException("La existencia no puede ser menor que 0");
 
         this.codigo = codigo;
         this.nombre = nombre;
@@ -19,32 +24,36 @@
 
     public void MostrarInformacion()
     {
-        Console.WriteLine($"Código: {codigo}, Nombre: {nombre}, Precio: {precio}, Existencia: {existencia}");
-    }
-
-    public void Vender(int cantidad)
-    {
-        if (cantidad > 0 && cantidad <= existencia)
-        {
-            existencia -= cantidad;
-            Console.WriteLine($"Se vendieron {cantidad} unidades de {nombre}.");
-        }
-        else
-        {
-            Console.WriteLine("Cantidad inválida de productos.");
-        }
+        Console.WriteLine($"Codigo: {codigo}, Nombre: {nombre}, Precio: {precio}, Existencia: {existencia}");
     }
 
     public void Reabastecer(int cantidad)
     {
-        if (cantidad > 0)
+        if (cantidad <= 0)
         {
-            existencia += cantidad;
-            Console.WriteLine($"Se agregaron {cantidad} unidades de {nombre}.");
+            Console.WriteLine("La cantidad a reabastecer debe ser mayor que 0");
         }
         else
         {
-            Console.WriteLine("Cantidad inválida de productos.");
+            existencia += cantidad;
+            Console.WriteLine("Reabastecimiento realizado exitosamente");
+        }
+    }
+
+    public void Vender(int cantidad)
+    {
+        if (cantidad <= 0)
+        {
+            Console.WriteLine("La cantidad a vender debe ser mayor que 0");
+        }
+        else if (cantidad > existencia)
+        {
+            Console.WriteLine("No hay suficiente existencia para realizar la venta");
+        }
+        else
+        {
+            existencia -= cantidad;
+            Console.WriteLine("Venta realizada Exitosamente");
         }
     }
 }
